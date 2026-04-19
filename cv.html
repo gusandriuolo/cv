@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CV</title>
+    <style>
+        /* Estilos base y variables de color One Dark Pro */
+        :root {
+            --bg-color: #282c34;
+            --text-color: #abb2bf;
+            --keyword-red: #e06c75;
+            --string-orange: #d19a66;
+            --function-blue: #61afef;
+            --comment-grey: #5c6370;
+            --variable-cyan: #56b6c2;
+            --section-purple: #c678dd;
+            --title-yellow: #e5c07b;
+        }
+
+        @page {
+            size: A4;
+            margin: 0; /* 1. Le decimos a la impresora que no deje bordes blancos */
+        }
+        
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0; /* Quitamos margen externo */
+            padding: 10mm 15mm; /* 2. Le damos el "aire" por adentro del fondo oscuro */
+            box-sizing: border-box;
+            min-height: 297mm; /* Aseguramos que pinte toda la hoja A4 */
+            font-size: 9pt;
+            line-height: 1.4;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Encabezado */
+        header {
+            border-bottom: 1px solid #3e4451;
+            padding-bottom: 4mm;
+            margin-bottom: 3mm;
+        }
+        h1 {
+            color: var(--keyword-red);
+            font-size: 18pt;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            color: var(--string-orange);
+            font-size: 11pt;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+        .contact-line {
+            margin-top: 4mm;
+            font-size: 8.5pt;
+            color: var(--variable-cyan);
+        }
+
+        /* Secciones */
+        h2 {
+            color: var(--section-purple);
+            font-size: 11pt;
+            margin-top: 6mm;
+            margin-bottom: 3mm;
+            border-bottom: 1px solid #3e4451;
+            display: block;
+            width: 100%;
+        }
+
+        /* Bloques de items (Proyectos/Experiencia) */
+        .item-block {
+            margin-bottom: 4mm;
+            page-break-inside: avoid; /* Evita que un proyecto se corte a la mitad de la hoja */
+        }
+        .item-title {
+            color: var(--title-yellow);
+            font-weight: bold;
+            font-size: 10pt;
+        }
+        .item-role {
+            color: var(--variable-cyan);
+            font-style: italic;
+            font-size: 8.5pt;
+        }
+
+        /* Listas */
+        ul {
+            margin: 1mm 0;
+            padding-left: 15px;
+            list-style-type: none;
+        }
+        li::before {
+            content: "• ";
+            color: var(--function-blue);
+            margin-left: -12px;
+        }
+        li {
+            margin-bottom: 0.5mm;
+            text-align: justify;
+        }
+
+        /* Clases de utilidad para colorear texto */
+        .keyword { color: var(--keyword-red); font-weight: bold; }
+        .comment { color: var(--comment-grey); font-style: italic; }
+     
+        @media print {
+            body {
+                background-color: var(--bg-color) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NOMBRE APELLIDO</h1>
+        <div class="subtitle">Titulos - Profesion</div>
+        <div class="contact-line">
+            <code>tel = "123 4567890";</code> &nbsp;&nbsp; 
+            <code>email = "gus@gmail.com";</code>
+        </div>
+    </header>
+
+    <div class="section">
+        <h2>// PERFIL_PROFESIONAL</h2>
+        <p>
+            <span class="comment">/* Lorem ipsum dolor sit amet, consectetur adipiscing elit. */</span><br>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>// STACK_TECNICO</h2>
+        <ul>
+            <li><span class="keyword">Habilidad 1:</span> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            <li><span class="keyword">Habilidad 2:</span> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            <li><span class="keyword">Habilidad 3:</span> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            <li><span class="keyword">Habilidad 4:</span> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>// PROYECTOS</h2>
+        
+        <div class="item-block">
+            <span class="item-title">abcd.com</span> <span class="item-role">(Rol - Fechas)</span>
+            <ul>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            </ul>
+        </div>
+
+        <div class="item-block">
+            <span class="item-title">jklm.com</span> <span class="item-role">(Rol - Fechas)</span>
+            <ul>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>// AUTOMATIZACION_Y_HERRAMIENTAS</h2>
+    <div class="item-block">
+        <span class="comment">// Desarrollo de soluciones a medida y microservicios</span>
+        <ul>
+            <li><strong>Habilidad 1:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            <li><strong>Habilidad 2:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            <li><strong>Habilidad 3:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>// EXPERIENCIA_CORPORATIVA</h2>
+
+        <div class="item-block">
+            <span class="item-title">Trabajo 1</span> <span class="item-role">(Rol - Fechas)</span>
+            <ul>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            </ul>
+        </div>
+
+        <div class="item-block">
+            <span class="item-title">Trabajo 2</span> <span class="item-role">(Rol - Fechas)</span>
+            <ul>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            </ul>
+        </div>
+
+        <div class="item-block">
+            <span class="item-title">Trabajo 3</span> <span class="item-role">(Rol - Fechas)</span>
+            <ul>
+                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>// FORMACION_Y_CURSOS</h2>
+        <ul>
+            <li><strong>Curso 1:</strong> Lorem ipsum dolor sit amet.</li>
+            <li><strong>Curso 2:</strong> Lorem ipsum dolor sit amet.</li>
+            <li><strong>Curso 3:</strong> lorem ipsum dolor sit amet.</li>
+        </ul>
+    </div>
+
+</body>
+</html>
